@@ -1,0 +1,3 @@
+torch>=2.2
+numpy>=1.24
+# Optional: tqdm, matplotlib, nibabel are not necessary for training/evaluation.
