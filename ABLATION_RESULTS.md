@@ -482,13 +482,13 @@ Uniform sampling gives each mask probability 1/15; the expected counts of availa
 
 
 
-## 7. Extended quantitative results
+## 8. Extended quantitative results
 
-### 7.1. Aggregation and uncertainty
+### 8.1. Aggregation and uncertainty
 
 Within each seed and mask, Dice is averaged across test examinations. For each table cell, the mean and sample SD are calculated across the available seed means. The Average row is computed by first averaging the 15 masks within each seed, then computing the mean and sample SD across those seed-level averages. In the tables below both means and SDs are expressed in percentage units (unlike fractional SDs in the manuscript tables).
 
-### 7.2. Complete benchmark results
+### 8.2. Complete benchmark results
 
 The following tables use the audited underlying benchmark statistics. Each entry is mean ± sample SD in percentage units. All methods use three seeds except ReCoDiR on BraTS2024 (two seeds). The BraTS2023 IMFuse values correspond to the evaluation used for the manuscript benchmark.
 
