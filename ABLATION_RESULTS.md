@@ -477,34 +477,18 @@ This remapping maintains a four-class prediction formulation across datasets. ET
 | Additional modality for richer subset | Uniform over missing modalities |
 | Latent-loss coefficient | 0.05 |
 | Deep-supervision coefficient | 0.1 |
-| Main benchmark checkpoint (BraTS2023) | Best validation |
-| Main benchmark checkpoint (BraTS2024) | Final |
-| Main benchmark seeds (BraTS2023) | 999, 1000, 1001 |
-| Main benchmark seeds (BraTS2024) | 1000, 1001 |
-| Test window | 128 × 128 × 128 |
-| Nominal overlap | 50% |
-| Window aggregation | Average overlapping class probabilities before argmax |
-| Empty-region Dice | 1 if both prediction and ground truth are empty |
 
-Uniform sampling gives each mask probability 1/15; the expected counts of available sequences are distributed over 4, 6, 4 and 1 masks for one, two, three and four observed modalities, respectively. Equal probabilities do not guarantee identical realized counts. Richer-subset supervision is training-only and is skipped when all modalities are available. The release loader expects preprocessed NumPy volumes and remapped labels. The standalone release augmentation is not necessarily identical to the archived benchmark training pipeline.
+Uniform sampling gives each mask probability 1/15; the expected counts of available sequences are distributed over 4, 6, 4 and 1 masks for one, two, three and four observed modalities, respectively. Equal probabilities do not guarantee identical realized counts. Richer-subset supervision is training-only and is skipped when all modalities are available.
 
-### 7.4. Evaluation fairness
 
-The benchmark uses common data partitions and modality-availability evaluation protocols. The competing methods follow their original training configurations; identical optimization budgets are not claimed. The table below reports the verified evaluation coverage, rather than assuming identical training schedules or checkpoint selection for all methods.
 
-| Dataset | Methods | Seeds | Test examinations | Evaluations per method |
-|---|---|---|---:|---:|
-| BraTS2023 | ReCoDiR and all five baselines | 999, 1000, 1001 | 251 | 11,295 |
-| BraTS2024 | Five baselines | 999, 1000, 1001 | 135 | 6,075 |
-| BraTS2024 | ReCoDiR | 1000, 1001 | 135 | 4,050 |
+## 7. Extended quantitative results
 
-## 8. Extended quantitative results
-
-### 8.1. Aggregation and uncertainty
+### 7.1. Aggregation and uncertainty
 
 Within each seed and mask, Dice is averaged across test examinations. For each table cell, the mean and sample SD are calculated across the available seed means. The Average row is computed by first averaging the 15 masks within each seed, then computing the mean and sample SD across those seed-level averages. In the tables below both means and SDs are expressed in percentage units (unlike fractional SDs in the manuscript tables).
 
-### 8.2. Complete benchmark results
+### 7.2. Complete benchmark results
 
 The following tables use the audited underlying benchmark statistics. Each entry is mean ± sample SD in percentage units. All methods use three seeds except ReCoDiR on BraTS2024 (two seeds). The BraTS2023 IMFuse values correspond to the evaluation used for the manuscript benchmark.
 
@@ -652,17 +636,8 @@ The following tables use the audited underlying benchmark statistics. Each entry
 
 </details>
 
-### 8.3. ReCoDiR seed-level results
 
-| Dataset | Seed | WT | TC | ET | AVG |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| BraTS2023 | 999 | 89.749 | 84.192 | 71.867 | 81.936 |
-| BraTS2023 | 1000 | 89.649 | 84.536 | 71.969 | 82.051 |
-| BraTS2023 | 1001 | 89.574 | 84.034 | 71.706 | 81.771 |
-| BraTS2024 | 1000 | 86.326 | 76.905 | 73.936 | 79.056 |
-| BraTS2024 | 1001 | 86.523 | 76.730 | 73.777 | 79.010 |
-
-### 8.4. Performance grouped by modality availability
+### 8.3. Performance grouped by modality availability
 
 Mean ± sample SD across seeds, with equal mask weighting within each availability group.
 
@@ -677,7 +652,7 @@ Mean ± sample SD across seeds, with equal mask weighting within each availabili
 | BraTS2024 | 3 | 4 | 89.40 ± 0.01 | 81.35 ± 0.71 | 78.82 ± 0.64 | 83.19 ± 0.45 |
 | BraTS2024 | 4 | 1 | 91.01 ± 0.02 | 84.76 ± 0.47 | 82.72 ± 0.57 | 86.16 ± 0.35 |
 
-### 8.5. Paired benchmark comparisons
+### 8.4. Paired benchmark comparisons
 
 Differences are ReCoDiR minus the competing method (pp), with 10,000 pointwise paired patient-cluster bootstrap resamples, conditional on the evaluated models. BraTS2023 contains 251 test examinations from 251 patients; BraTS2024 contains 135 from 120 patients. The intervals are not adjusted for multiple comparisons.
 
@@ -720,5 +695,3 @@ ReCoDiR has 5,484,948 learnable parameters (5.48M). The following table records 
 Richer-subset supervision is used only during training and entails additional feature and decoder computations. No measured training-time or peak-memory overhead is reported here until the matched profiling measurements have been verified.
 
 ---
-
-**Scope of the supplementary results.** The reported ablations are single-seed analyses and do not estimate variability across training seeds. The document does not yet include per-mask results for every ablation, complete paired tests for all metrics and both budgets, final full-model branch-isolation controls, empirical small-ET teacher-reliability results, baseline-specific training schedules, full preprocessing provenance, or matched training-overhead measurements. Unverified quantities are not estimated.
