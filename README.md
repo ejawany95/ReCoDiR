@@ -45,4 +45,4 @@ Dice scores (%) averaged over all 15 modality combinations.
 
 ## Additional results
 
-See [Ablation studies and additional analyses](ABLATION_RESULTS.md) for component, branch, and selection-head comparisons and paired statistical analyses. The intended code release focuses on the complete ReCoDiR model rather than separate baseline or ablation implementations.
+See [Ablation studies and additional analyses](ABLATION_RESULTS.md) for component, branch, and selection-head comparisons and paired statistical analyses.
