@@ -29,7 +29,7 @@ BraTS2024 resection cavities (label 4) are merged into enhancing tissue (label 3
 
 Dice scores (%) averaged over all 15 modality combinations.
 
-| Dataset | WT | TC | ET | AVG | Seeds |
+| Dataset | WT | TC | ET | AVG |
 |---|---:|---:|---:|---:|---|
 | BraTS2023 | 89.66 | 84.25 | 71.85 | 81.92 | 
 | BraTS2024 | 86.42 | 76.82 | 73.86 | 79.03 | 
